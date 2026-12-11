@@ -1,0 +1,257 @@
+/* ==UserStyle==
+@name           GlassyLIB
+@namespace      custom-lib-wallpapers
+@version        1.7.3
+@description    Кастомизация для AnimeLib, MangaLib, HentaiLib, YaoiLib, RanobeLib. 
+@preprocessor   uso
+
+@var select wallpaper "Обои" {
+    "Default":          "https://media1.tenor.com/m/MhsdqUU_djAAAAAC/aesthetic-wallpaper-anime.gif",
+    "Mashiro-ng":       "https://media1.tenor.com/m/FHoJOz1mxW0AAAAd/illo-navidad.gif",
+    "Metel":            "https://i.pinimg.com/originals/99/e5/c2/99e5c265e21d857853d01cc82bdc7000.gif",
+    "Snow-alone":       "https://media1.tenor.com/m/DnNaehUmDt8AAAAC/snow-alone.gif",
+    "Kaneki-snow":      "https://media1.tenor.com/m/aRyhkchjNtEAAAAC/anime-snow.gif",
+    "Touka-snow":       "https://media1.tenor.com/m/gXcCWb6D7wsAAAAd/touka-kirishima-touka-love-snow.gif",
+    "Home-snow":        "https://media1.tenor.com/m/xPEialkzAKYAAAAC/kar.gif",
+    "Custom-Wallpaper": "none"
+}
+
+@var text custom_url "Своя ссылка (для Custom-Wallpaper)" ""
+
+@var range parallax_intensity "Интенсивность параллакса (%)" [100, 5, 100, 5]
+
+@var select parallax_direction "Режим фона" {
+    "Стандартный": "parallaxScrollUp",
+    "Вниз": "parallaxScrollDown",
+    "Закреплённый": "parallaxScrollFixed",
+    "Старый (60%)": "parallaxScrollOriginal",
+    "Отключить": "none"
+}
+
+@var range transperent_val "Прозрачность блоков" [80, 0, 100, 1, "%"]
+@var range background_blur "Размытие фона" [2, 0, 30, 1, "px"]
+@var range background_bright "Яркость фона" [85, 0, 100, 1, "%"]
+@var range background_manga-bright "Затемнение фона на странице с мангой" [50, 0, 100, 1, "%"]
+@var range background_manga-blur "Размытие фона на странице с мангой" [4, 0, 30, 1, "px"]
+==/UserStyle== */
+@-moz-document domain("anilib.me"),
+domain("mangalib.me"),
+domain("hentailib.me"),
+domain("ranobelib.me"),
+domain("slashlib.me"),
+domain("v2.shlib.life"),
+domain("v3.animelib.org"),
+domain("v4.animelib.org"),
+domain("v5.animelib.org"), {
+
+
+	/* Появление элементов */
+	@keyframes fadein {
+		from {
+			transform: scale(0.98);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	/* Стандартный параллакс: движение вверх */
+	@keyframes parallaxScrollUp {
+		from {
+			transform: translate3d(0, 0, 0);
+		}
+		to {
+			transform: translate3d( 0,
+			calc( 100% - 100vh - min( 20vh,
+			max(0px, calc((100% - 100vh) / 2))) * var(--parallax-intensity) / 100),
+			0);
+		}
+	}
+
+	/* Обратный параллакс: движение вниз */
+	@keyframes parallaxScrollDown {
+		from {
+			transform: translate3d(0, 0, 0);
+			background-size: 100% 120vh, 100% 120vh;
+			background-position: center -10vh, center -10vh;
+			-webkit-mask-size: 100% 120vh;
+			mask-size: 100% 120vh;
+		}
+		to {
+			transform: translate3d( 0,
+			calc( 100% - 100vh + min( 10vh,
+			max(0px, calc((100% - 100vh) / 2))) * var(--parallax-intensity) / 100),
+			0);
+			background-size: 100% 120vh, 100% 120vh;
+			background-position: center -10vh, center -10vh;
+			-webkit-mask-size: 100% 120vh;
+			mask-size: 100% 120vh;
+		}
+	}
+
+	/* Старый режим: перемещение на 60% от 110vh */
+	@keyframes parallaxScrollOriginal {
+		from {
+			transform: translate3d(0, 0, 0);
+		}
+		to {
+			transform: translate3d( 0,
+			calc(66vh * var(--parallax-intensity) / 100),
+			0);
+		}
+	}
+
+	/* Фиксация относительно окна браузера */
+	@keyframes parallaxScrollFixed {
+		from {
+			transform: translate3d(0, 0, 0);
+		}
+		to {
+			transform: translate3d( 0,
+			max(0px, calc(100% - 100vh)),
+			0);
+		}
+	}
+
+	/* Пользовательские переменные */
+	:root {
+		--opac: /*[[transperent_val]]*/;
+		--blur: /*[[background_blur]]*/;
+		--mangablur: /*[[background_manga-blur]]*/;
+		--parallax-intensity: clamp(5, /*[[parallax_intensity]]*/
+		, 100);
+		--bright: /*[[background_bright]]*/;
+		--mangabright: /*[[background_manga-bright]]*/;
+	}
+
+	html {
+		overflow-x: clip;
+	}
+
+	body {
+		background: transparent !important;
+		overflow-x: clip;
+	}
+
+	/* Основной контейнер */
+	#app {
+		position: relative;
+		background: #0a0a0a !important;
+		overflow: clip;
+	}
+
+	/* Фоновое изображение */
+	#app::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+
+		background-image: url("/*[[wallpaper]]*/"),
+		url("/*[[custom_url]]*/");
+
+		background-size: 100% 110vh, 100% 110vh;
+		background-position: center top, center top;
+		background-repeat: no-repeat, no-repeat;
+
+		will-change: transform;
+
+		animation-name: /*[[parallax_direction]]*/;
+		animation-duration: auto;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+
+		animation-timeline: scroll(root block);
+		animation-range: 0% 100%;
+
+		/* Градиентное растворение */
+		-webkit-mask-image: linear-gradient( to bottom,
+		rgba(0, 0, 0, 1) 45%,
+		rgba(0, 0, 0, 0) 100%);
+		mask-image: linear-gradient( to bottom,
+		rgba(0, 0, 0, 1) 45%,
+		rgba(0, 0, 0, 0) 100%);
+
+		-webkit-mask-size: 100% 110vh;
+		mask-size: 100% 110vh;
+
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+
+		-webkit-mask-position: top;
+		mask-position: top;
+	}
+
+	/* Основное содержимое */
+	.page,
+	[data-reader-mode="horizontal"],
+	[data-reader-mode="vertical"] {
+		position: relative;
+		z-index: 1;
+		min-height: 100vh;
+		background: transparent;
+		backdrop-filter: blur(var(--blur)) brightness(var(--bright));
+	}
+	
+	[data-reader-mode="horizontal"],
+	[data-reader-mode="vertical"] {
+		animation: fadein 0.8s ease;
+		backdrop-filter: blur(calc(var(--blur) + (var(--mangablur)))) brightness(calc(var(--bright) - (var(--mangabright))));
+	}
+
+	/* Прозрачность блоков */
+	.fade-2,
+	.paper,
+	.form-input__field,
+	.btn.variant-input,
+	.book-list[data-view=list],
+	.comment__children,
+	.tippy-box[data-theme*=media-preview],
+	.tippy-box[data-theme*=dropdown], 
+	.popup__content._disable-scroll,
+	.popup__content.scrollable
+/* 	._container._container--indent */ {
+    	background: color-mix(in srgb, var(--foreground) var(--opac), transparent);
+	}
+	
+/* 	._container._container--indent {
+		max-width: none !important;
+	} */
+	
+	.tippy-box[data-theme*=media-preview],
+	.tippy-box[data-theme*=dropdown],
+	.popup__content._disable-scroll,
+	.popup__content.scrollable {
+		backdrop-filter: blur(10px);
+	}
+	
+	.comment__children {
+		border-radius: 6px 10px 10px 6px;
+	}
+	
+	.divider,
+	.container.fade-2,
+	.media-items-list,
+	.catalog-filter {
+		background: none;
+	}
+	
+	.divider span {
+		background: color-mix(in srgb, var(--divider-bg) 80%, transparent);
+		border-radius: 6px;
+	}
+
+	[data-header = "desktop"] {
+		background: color-mix(in srgb, var(--header-color) var(--opac), transparent);
+		backdrop-filter: blur(10px);
+	}
+
+	/* Анимация появления */
+	.fade,
+	._container {
+		animation: fadein 0.6s ease;
+	}	
+}
