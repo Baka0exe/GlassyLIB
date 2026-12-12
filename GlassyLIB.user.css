@@ -17,7 +17,7 @@
     "Custom-Wallpaper": "none"
 }
 
-@var text custom_url "Своя ссылка (для Custom-Wallpaper)" ""
+@var text custom_url "Своя ссылка (для Custom-Wallpaper)" ''Вставьте URL сюда''
 
 @var range parallax_intensity "Интенсивность параллакса (%)" [100, 5, 100, 5]
 
