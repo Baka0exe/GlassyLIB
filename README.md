@@ -27,10 +27,10 @@ GlassyLIB добавляет стеклянное оформление инте�
 
 ## Поддерживаемые сайты
 
-- [AnimeLib](https://animelib.me/)
+- [AnimeLib](https://v5.animelib.org/)
 - [MangaLib](https://mangalib.me/)
 - [HentaiLib](https://hentailib.me/)
-- [YaoiLib](https://yaoilib.me/)
+- [YaoiLib](https://v2.shlib.life/)
 - [RanobeLib](https://ranobelib.me/)
 
 ## Установка
